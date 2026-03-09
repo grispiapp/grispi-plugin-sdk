@@ -161,23 +161,10 @@
                 return;
               }
               if (e.origin !== origin) {
-                const msg = `E3 Origins does not match. Expected '${origin}' but found '${e.origin}'!`;
-                console.error(msg);
-                reject(new Error(msg));
-                return;
+                return; // Ignore messages from other origins (browser extensions, other iframes, etc.)
               }
 
-              if (!e.data) {
-                const msg = `E4 Event data (event.data) is missing.`;
-                console.error(msg);
-                reject(new Error(msg));
-                return;
-              }
-
-              if (!e.data.type) {
-                const msg = `E5 Event data type (event.data.type) is missing.`;
-                console.error(msg);
-                reject(new Error(msg));
+              if (!e.data || !e.data.type) {
                 return;
               }
 
