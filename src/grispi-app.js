@@ -1,6 +1,6 @@
 {
 // ------------------ CLIENT LIBRARY ----------------------
-  const VERSION = "1.0.0";
+  const VERSION = "__VERSION__";
 
   if (typeof window.Grispi === "function") {
     throw new Error(`E0 Grispi is already defined. Existing version: '${window.Grispi.version}' and this version: '${VERSION}'.`);

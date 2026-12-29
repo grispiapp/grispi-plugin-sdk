@@ -1,11 +1,11 @@
 {// ================= Call Plugin Library =================
-  const CALL_VERSION = "0.3.0";
+  const CALL_VERSION = "__VERSION__";
   if (typeof GrispiClient !== "function") {
     throw new Error('E6 GrispiClient is not defined. Call Plugin Library should be added to the page after GrispiClient is defined.');
   }
 
-  if (typeof GrispiClient.prototype.incomingCall === "function") {
-    throw new Error(`E7 GrispiCallClient is already defined. Existing version: '${window.GrispiClient.callVersion}' and this version: '${VERSION}'.`);
+  if (GrispiClient.prototype.call) {
+    throw new Error(`E7 GrispiCallClient is already defined. Existing version: '${GrispiClient.instance().callVersion}' and this version: '${CALL_VERSION}'.`);
   }
 
   // All phone numbers are in E164 format (+905051234567)
@@ -31,6 +31,12 @@
 
         if (e.data.type.startsWith('grispi.call.fn')) {
           const fnName = e.data.type.replace('grispi.call.fn.', '');
+
+          // Optional method, plugins may not implement it
+          if (fnName === 'callTicketCreated') {
+            this.callTicketCreated?.(e.data.callId, e.data.ticketKey);
+            return true;
+          }
 
           if (typeof this[fnName] === 'function') {
             this[fnName].apply(this, e.data.parameters);
@@ -130,15 +136,3 @@
 
   console.log(`GrispiCallClient v${CALL_VERSION} (using GrispiClient v${GrispiClient.instance().version}) initialized successfully.`)
 }// end of client library
-
-/*
-  function waitForGrispiClient(){
-    if(typeof GrispiClient !== "undefined"){
-        init();
-    }
-    else{
-      console.warn("Waiting for GrispiClient to be defined. This shouldn't ");
-        setTimeout(waitForElement, 50);
-    }
-  }
-*/
