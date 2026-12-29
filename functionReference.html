@@ -98,7 +98,7 @@
       Returns a promise with <code>bundle (object)</code> as the resolve parameter
         <h4>Example Usage:</h4>
 <pre>
-  GrispiClient.instance().then(bundle => {
+  Grispi.instance().init().then(bundle => {
     const context = bundle.context;   // Grispi context
     const settings = bundle.settings; // Your custom settings object
     // TODO initialize your app
