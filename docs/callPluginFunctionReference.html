@@ -164,6 +164,18 @@
     </td>
   </tr>
   <tr>
+    <td><code>setUnsupportedStatuses</code></td>
+    <td>
+      Grispi disables these statuses for the agent. Call this function before the first <code>statusSet</code>. Available since v1.2.0.
+      <pre>setUnsupportedStatuses(statuses: string[]): void</pre>
+      <h4>Parameters</h4>
+      <dl>
+        <dt><code>statuses</code></dt>
+        <dd>The statuses that the plugin does not support, for example <code>['inboundOnline', 'outboundOnline']</code></dd>
+      </dl>
+    </td>
+  </tr>
+  <tr>
     <td><code>validateImplementation</code></td>
     <td>
       <pre>validateImplementation(): void</pre>

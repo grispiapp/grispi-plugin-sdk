@@ -123,6 +123,13 @@
         //TODO validate status string
         sendMessage('grispi.call.event.statusSet', {status, extras});
       },
+      /**
+       * Grispi disables these statuses for the agent. Call this before the first statusSet().
+       * @param statuses string[] for example ['inboundOnline', 'outboundOnline']
+       */
+      setUnsupportedStatuses: function (statuses) {
+        sendMessage('grispi.call.event.unsupportedStatuses', {statuses});
+      },
 
     };
 
